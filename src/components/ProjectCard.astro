@@ -1,0 +1,44 @@
+---
+interface Props {
+  title: string;
+  problem: string;
+  stack: string;
+  href?: string;
+  theme?: 'sky' | 'emerald' | 'amber' | 'slate';
+}
+
+const { title, problem, stack, href = '#', theme = 'slate' } = Astro.props;
+
+const themes = {
+  sky: {
+    card: 'border-sky-200 bg-sky-50/70 hover:border-sky-400 hover:bg-sky-50',
+    stack: 'text-sky-700',
+  },
+  emerald: {
+    card: 'border-emerald-200 bg-emerald-50/70 hover:border-emerald-400 hover:bg-emerald-50',
+    stack: 'text-emerald-700',
+  },
+  amber: {
+    card: 'border-amber-200 bg-amber-50/70 hover:border-amber-400 hover:bg-amber-50',
+    stack: 'text-amber-700',
+  },
+  slate: {
+    card: 'border-slate-200 bg-slate-50/70 hover:border-slate-400 hover:bg-white',
+    stack: 'text-slate-700',
+  },
+};
+
+const current = themes[theme];
+---
+
+<a
+  href={href}
+  class:list={[
+    'block p-5 rounded-xl border transition',
+    current.card,
+  ]}
+>
+  <h3 class="font-semibold text-lg text-slate-900">{title}</h3>
+  <p class="mt-2 text-sm text-slate-600 leading-relaxed">{problem}</p>
+  <p class:list={['mt-3 text-xs font-mono', current.stack]}>{stack}</p>
+</a>
